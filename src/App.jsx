@@ -1,5 +1,12 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { Suspense, lazy, useEffect, useMemo, useRef, useState } from "react";
 import { PRODUCTS, CATEGORIES, PHONE } from "./data";
+import Journey from "./components/Journey.jsx";
+import { useHomeMotion } from "./hooks/useHomeMotion.js";
+import { usePrefersReducedMotion } from "./hooks/usePrefersReducedMotion.js";
+import heroToysImage from "./assets/hero-toys.jpg";
+import heroKidsImage from "./assets/hero-kids.jpg";
+
+const ProductInspector = lazy(() => import("./three/ProductInspector.jsx"));
 
 const byId = (id) => PRODUCTS.find((p) => p.id === Number(id));
 
@@ -216,7 +223,7 @@ function Hero({ go }) {
       <div className="hero-grid">
         <div className="hero-media hero-media-lg">
           <img
-            src="https://images.unsplash.com/photo-1516627145497-ae6968895b74?auto=format&fit=crop&w=900&q=80"
+            src={heroToysImage}
             alt="Child playing with colourful toys"
           />
         </div>
@@ -243,7 +250,7 @@ function Hero({ go }) {
         </div>
         <div className="hero-media hero-media-sm">
           <img
-            src="https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&fit=crop&w=700&q=80"
+            src={heroKidsImage}
             alt="Kids playing together"
           />
         </div>
@@ -258,7 +265,7 @@ function Inspired({ go }) {
     <section className="panel">
       <Wave fill="#ffffff" />
       <div className="panel-inner">
-        <header className="intro">
+        <header className="intro" data-reveal>
           <h2>Inspired</h2>
           <p>
             Unlock new adventures. Be inspired to create, play, and see what’s possible with Toys Hub. Dive in and
@@ -276,7 +283,7 @@ function Inspired({ go }) {
 
         <div className="video-stage">
           <img
-            src="https://images.unsplash.com/photo-1519345182560-3f2917c472ef?auto=format&fit=crop&w=1600&q=80"
+            src="/images/inspired.jpg"
             alt="Kids creating and playing"
           />
           <div className="video-logo">
@@ -312,12 +319,14 @@ function Launches({ index, setIndex, go }) {
         <p>Check out our latest launches, bursting with color, creativity, and inspiration!</p>
       </div>
 
-      <div className="launch-frame">
+      <div className="launch-frame" data-reveal>
         <article className="launch-card" key={product.id}>
           <div className="launch-media" style={{ background: product.bg }}>
             <div className="launch-logo">「{launch.logo}」</div>
             <span className="starburst">new</span>
-            <img src={product.img} alt={product.n} />
+            <Suspense fallback={<img src={product.img} alt={product.n} />}>
+              <ProductInspector product={product} reactToScroll />
+            </Suspense>
           </div>
           <div className="launch-copy">
             <h3>{product.n}</h3>
@@ -356,7 +365,7 @@ function Brands({ go }) {
 
   return (
     <section className="brands" id="brand-row">
-      <div className="section-intro">
+      <div className="section-intro" data-reveal>
         <h2>Brands</h2>
         <p>
           Explore our creative family of brands and discover worlds of fun with Toys Hub. Your next adventure in
@@ -407,7 +416,7 @@ function Community() {
   const shots = PRODUCTS.slice(0, 7);
   return (
     <section className="community">
-      <div className="section-intro">
+      <div className="section-intro" data-reveal>
         <h2 className="community-title">Connect with our community</h2>
         <a className="handle" href="https://www.instagram.com/toyshub_pnp/?hl=en" target="_blank" rel="noreferrer">
           @toyshub_pnp
@@ -725,7 +734,9 @@ function ProductView({ product, onAdd, go }) {
     <section className="product-view">
       <div className="launch-card static">
         <div className="launch-media" style={{ background: product.bg }}>
-          <img src={product.img} alt={product.n} />
+          <Suspense fallback={<img src={product.img} alt={product.n} />}>
+            <ProductInspector product={product} />
+          </Suspense>
         </div>
         <div className="launch-copy">
           <p className="eyebrow">{product.t || "Toys Hub"}</p>
@@ -831,6 +842,8 @@ export default function App() {
   const [productId, setProductId] = useState(initial.id);
   const [launchIndex, setLaunchIndex] = useState(0);
   const [solid, setSolid] = useState(initial.view !== "home");
+  const reducedMotion = usePrefersReducedMotion();
+  useHomeMotion(view === "home" && !reducedMotion);
 
   useEffect(() => {
     try {

@@ -11,7 +11,7 @@ export const PRODUCTS = [
     bg: "#ffe98a",
     t: "Free Gift Wrapping",
     d: "Reusable tab for neat doodles and homework.",
-    img: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=80"
+    img: "/images/product-1.jpg"
   },
   {
     id: 2,
@@ -23,7 +23,7 @@ export const PRODUCTS = [
     bg: "#ffc2dc",
     t: "Free Gift Wrapping",
     d: "Soft, washable pouch for coins and pencils.",
-    img: "https://images.unsplash.com/photo-1521572267360-ee0c2909d518?auto=format&fit=crop&w=900&q=80"
+    img: "/images/product-2.jpg"
   },
   {
     id: 3,
@@ -35,7 +35,7 @@ export const PRODUCTS = [
     bg: "#b9ecff",
     t: "Multi-pack",
     d: "Gentle wipes for hands and faces. Pack of many.",
-    img: "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=900&q=80"
+    img: "/images/product-3.jpg"
   },
   {
     id: 4,
@@ -47,7 +47,7 @@ export const PRODUCTS = [
     bg: "#c8f3dd",
     t: "Hot pick",
     d: "Shiny stickers for books, bottles and bags.",
-    img: "https://images.unsplash.com/photo-1517849845537-4d257902454a?auto=format&fit=crop&w=900&q=80"
+    img: "/images/product-4.jpg"
   },
   {
     id: 5,
@@ -59,7 +59,7 @@ export const PRODUCTS = [
     bg: "#c9e6ff",
     t: "Bestseller",
     d: "Magnetic pad with colourful pens. Draw, erase, repeat.",
-    img: "https://images.unsplash.com/photo-1516627145497-ae6968895b74?auto=format&fit=crop&w=900&q=80"
+    img: "/images/product-5.jpg"
   },
   {
     id: 6,
@@ -71,7 +71,7 @@ export const PRODUCTS = [
     bg: "#ffd9ec",
     t: "No mess",
     d: "Water-pen doodles that dry clean. Zero stains.",
-    img: "https://images.unsplash.com/photo-1516627145497-ae6968895b74?auto=format&fit=crop&w=900&q=80"
+    img: "/images/product-6.jpg"
   },
   {
     id: 7,
@@ -83,7 +83,7 @@ export const PRODUCTS = [
     bg: "#fff0a6",
     t: "New",
     d: "Colourful slide tracks for little hands and big giggles.",
-    img: "https://images.unsplash.com/photo-1555547666-6a0d5c4a00f6?auto=format&fit=crop&w=900&q=80"
+    img: "/images/product-7.jpg"
   },
   {
     id: 8,
@@ -95,7 +95,7 @@ export const PRODUCTS = [
     bg: "#cdf5e3",
     t: "",
     d: "Chunky puzzles that build focus and fine motor skills.",
-    img: "https://images.unsplash.com/photo-1516627145497-ae6968895b74?auto=format&fit=crop&w=900&q=80"
+    img: "/images/product-8.jpg"
   },
   {
     id: 9,
@@ -107,7 +107,7 @@ export const PRODUCTS = [
     bg: "#d4e5ff",
     t: "Premium",
     d: "Multi-bin organizer that makes cleanup a game.",
-    img: "https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&fit=crop&w=900&q=80"
+    img: "/images/product-9.jpg"
   },
   {
     id: 10,
@@ -119,7 +119,7 @@ export const PRODUCTS = [
     bg: "#ffd1e6",
     t: "Gift pick",
     d: "Mirror, brush and accessories for tiny stylists.",
-    img: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=900&q=80"
+    img: "/images/product-10.jpg"
   },
   {
     id: 11,
@@ -131,7 +131,7 @@ export const PRODUCTS = [
     bg: "#ffeaa0",
     t: "",
     d: "Set of soft cubes. Fold flat when not in use.",
-    img: "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=900&q=80"
+    img: "/images/product-11.jpg"
   },
   {
     id: 12,
@@ -143,7 +143,7 @@ export const PRODUCTS = [
     bg: "#ffcfe3",
     t: "Trending",
     d: "Pastel sling bag with a clean, cute look.",
-    img: "https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=900&q=80"
+    img: "/images/product-12.jpg"
   },
   {
     id: 13,
@@ -155,7 +155,7 @@ export const PRODUCTS = [
     bg: "#bfe3ff",
     t: "Premium",
     d: "Roomy, padded backpack with a fun character print.",
-    img: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=80"
+    img: "/images/product-13.jpg"
   },
   {
     id: 14,
@@ -167,7 +167,7 @@ export const PRODUCTS = [
     bg: "#d3f6e6",
     t: "",
     d: "Light, stylish tote for school, tuition and outings.",
-    img: "https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=900&q=80"
+    img: "/images/product-14.jpg"
   },
   {
     id: 15,
@@ -179,7 +179,7 @@ export const PRODUCTS = [
     bg: "#ffe28f",
     t: "Customisable",
     d: "Pick toys, stationery and treats. We wrap it for you.",
-    img: "https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=900&q=80"
+    img: "/images/product-15.jpg"
   },
   {
     id: 16,
@@ -191,7 +191,7 @@ export const PRODUCTS = [
     bg: "#ffc6dd",
     t: "Festive",
     d: "Festival-ready box packed with surprises for kids.",
-    img: "https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=900&q=80"
+    img: "/images/product-16.jpg"
   }
 ];
 
