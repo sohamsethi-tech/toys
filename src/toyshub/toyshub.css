@@ -3348,146 +3348,155 @@ body {
 }
 
 /* ==================================================
-   AUTHENTIC BOUTIQUE TOY SHOP THEME (Non-AI, Bright Print)
-   Inspired by classic heritage toy stores: warm ivory paper,
-   heritage crimson, pine ink, crisp hairlines, zero neon/blur.
+   LUXURY CHRISTMAS SHOP WINDOW THEME
+   (Warm velvet crimson, royal pine, champagne gold foil
+    & sunlit cream — rich alternating editorial rhythm,
+    zero neon AI glow, zero jitter.)
 ================================================== */
 :root {
-  --shop-paper: #f8f5ef;
-  --shop-white: #ffffff;
-  --shop-linen: #efe9dd;
-  --shop-line: #ddd3c2;
-  --shop-ink: #1e1915;
-  --shop-muted: #5c5248;
-  --shop-red: #9b2226;
-  --shop-pine: #1f4033;
-  --shop-brass: #b88b3b;
+  --lux-velvet: #221014;
+  --lux-ruby: #8a1c26;
+  --lux-ruby-deep: #5e1118;
+  --lux-pine: #133529;
+  --lux-navy: #14263f;
+  --lux-cream: #fcf6ea;
+  --lux-parchment: #f4ebd8;
+  --lux-gold: #e0b865;
+  --lux-gold-soft: #f5dfb0;
+  --lux-ink: #1f1713;
+  --lux-muted: #5a4c42;
+  --lux-border: rgba(224, 184, 101, 0.42);
 }
 
 body {
-  background: var(--shop-paper);
-  color: var(--shop-ink);
+  background: var(--lux-velvet);
+  color: var(--lux-cream);
 }
 
 .th {
-  background: var(--shop-paper);
-  color: var(--shop-ink);
+  background: var(--lux-cream);
+  color: var(--lux-ink);
 }
 
-/* Remove glowy AI fairy-light vibe, keep subtle classic bulbs */
+/* Top garland: warm classic brass-capped fairy lights */
 .fairy-garland {
-  height: 22px;
-  opacity: 0.92;
+  height: 28px;
+  opacity: 0.96;
 }
 
 .fairy-wire {
-  border-bottom: 1.5px solid #4a4035;
+  border-bottom: 1.5px solid rgba(28, 18, 14, 0.85);
 }
 
 .fairy-cap {
-  width: 6px;
-  height: 4px;
-  background: #3d342c;
+  width: 7px;
+  height: 5px;
+  background: #8a6c30;
 }
 
 .fairy-glass {
-  width: 9px;
-  height: 12px;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.22);
-  animation: none;
+  width: 10px;
+  height: 14px;
+  box-shadow: 0 2px 10px color-mix(in srgb, var(--bulb) 80%, transparent);
+  animation: bulbTwinkle 3s ease-in-out infinite alternate;
 }
 
-/* Clean flat solid navigation bar pills (no dark glass blur) */
+/* Elegant floating header bar */
 .th-topbar {
-  top: 22px;
+  top: 26px;
 }
 
 .th-pill-btn {
-  background: var(--shop-white) !important;
-  color: var(--shop-ink) !important;
-  border: 1px solid var(--shop-line) !important;
-  backdrop-filter: none !important;
-  box-shadow: 0 2px 8px rgba(30, 25, 21, 0.08) !important;
-  border-radius: 6px !important;
+  background: rgba(28, 16, 18, 0.82) !important;
+  color: var(--lux-cream) !important;
+  border: 1px solid var(--lux-border) !important;
+  border-radius: 999px !important;
+  backdrop-filter: blur(10px) !important;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.28) !important;
 }
 
 .th a.th-brand-chip {
-  background: var(--shop-white);
-  color: var(--shop-red);
-  border: 1px solid var(--shop-line);
-  border-radius: 6px;
-  backdrop-filter: none;
-  box-shadow: 0 2px 8px rgba(30, 25, 21, 0.08);
+  background: rgba(28, 16, 18, 0.86);
+  color: var(--lux-gold-soft);
+  border: 1px solid var(--lux-border);
+  border-radius: 999px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.28);
   font-family: 'Playfair Display', Georgia, serif;
   font-weight: 700;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.08em;
 }
 
 .th a.th-shop-cta {
-  background: var(--shop-red) !important;
-  border-color: var(--shop-red) !important;
-  color: #ffffff !important;
+  background: linear-gradient(135deg, #a6242f, #7a141e) !important;
+  border-color: var(--lux-gold) !important;
+  color: #fffaf0 !important;
 }
 
 .th-meter-btn {
-  background: var(--shop-linen) !important;
-  color: var(--shop-pine) !important;
+  background: rgba(19, 53, 41, 0.88) !important;
+  color: var(--lux-gold-soft) !important;
 }
 
 .th-meter-btn.is-complete {
-  background: var(--shop-pine) !important;
-  color: #ffffff !important;
-  border-color: var(--shop-pine) !important;
+  background: linear-gradient(135deg, #f3d48c, #c89a40) !important;
+  color: var(--lux-ink) !important;
+  border-color: #fff8e7 !important;
 }
 
-/* Section 1: Bright warm editorial paper layout around the real tree */
+/* Section 1: Glowing Luxury Christmas Shop Window */
 .christmas-tree-hero {
-  background: var(--shop-paper);
-  color: var(--shop-ink);
-  border-bottom: 1px solid var(--shop-line);
-  padding-top: 5rem;
+  background:
+    radial-gradient(circle at 28% 45%, rgba(224, 184, 101, 0.24) 0%, rgba(224, 184, 101, 0.06) 36%, transparent 62%),
+    radial-gradient(circle at 82% 14%, rgba(166, 36, 47, 0.26), transparent 48%),
+    linear-gradient(145deg, #1b0e10 0%, #152b22 52%, #241016 100%);
+  color: var(--lux-cream);
+  border-bottom: 3px solid var(--lux-gold);
+  padding: 5.2rem 3vw 2.4rem;
 }
 
 .real-tree-canvas {
-  border-radius: 10px;
-  border: 1px solid var(--shop-line);
-  box-shadow: 0 14px 34px rgba(30, 25, 21, 0.14);
+  border-radius: 22px;
+  border: 2px solid rgba(224, 184, 101, 0.65);
+  box-shadow:
+    0 32px 72px rgba(0, 0, 0, 0.58),
+    0 0 0 6px rgba(255, 244, 214, 0.06),
+    inset 0 0 40px rgba(0, 0, 0, 0.22);
 }
 
 .tree-star-topper {
-  filter: drop-shadow(0 2px 8px rgba(184, 139, 59, 0.55));
+  filter: drop-shadow(0 0 14px rgba(255, 224, 140, 0.92)) drop-shadow(0 0 28px rgba(224, 174, 72, 0.55));
 }
 
 .tree-led-dot {
-  width: 6px;
-  height: 6px;
-  box-shadow: 0 0 5px var(--led);
+  width: 7px;
+  height: 7px;
+  box-shadow: 0 0 8px var(--led), 0 0 15px color-mix(in srgb, var(--led) 75%, transparent);
 }
 
 .orn-medallion {
-  border: 2.5px solid #ffffff;
-  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
+  border: 3px solid #f0cb78;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 248, 226, 0.45);
 }
 
 .orn-caption {
-  background: rgba(255, 255, 255, 0.96);
-  border: 1px solid var(--shop-line);
-  color: var(--shop-ink);
-  font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+  background: rgba(30, 16, 18, 0.92);
+  border: 1px solid rgba(240, 203, 120, 0.72);
+  color: #fff3d1;
+  font-family: 'Playfair Display', Georgia, serif;
   font-weight: 700;
-  border-radius: 4px;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+  border-radius: 999px;
+  box-shadow: 0 5px 14px rgba(0, 0, 0, 0.42);
 }
 
 .dock-header .christmas-kicker {
-  background: transparent;
-  border: 0;
-  border-bottom: 1px solid var(--shop-red);
-  border-radius: 0;
-  padding: 0 0 0.25rem;
-  backdrop-filter: none;
-  color: var(--shop-red);
-  font-size: 0.72rem;
+  background: rgba(224, 184, 101, 0.14);
+  border: 1px solid rgba(224, 184, 101, 0.52);
+  border-radius: 999px;
+  padding: 0.42rem 0.95rem;
+  backdrop-filter: blur(8px);
+  color: #f7e1af;
+  font-size: 0.74rem;
   letter-spacing: 0.16em;
 }
 
@@ -3495,196 +3504,203 @@ body {
   font-family: 'Playfair Display', Georgia, serif;
   text-transform: none;
   font-weight: 700;
-  letter-spacing: -0.025em;
-  color: var(--shop-ink);
+  letter-spacing: -0.02em;
+  color: #fff9ee;
+  text-shadow: 0 6px 28px rgba(0, 0, 0, 0.42);
 }
 
 .dock-header h1 em {
-  color: var(--shop-red);
+  color: #f2cf80;
 }
 
 .dock-sub {
-  color: var(--shop-muted);
+  color: rgba(255, 245, 226, 0.88);
 }
 
 .dock-control-box {
-  background: var(--shop-white);
-  border: 1px solid var(--shop-line);
-  border-radius: 10px;
-  backdrop-filter: none;
-  box-shadow: none;
+  background: rgba(28, 16, 18, 0.66);
+  border: 1px solid rgba(224, 184, 101, 0.42);
+  border-radius: 20px;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.34);
 }
 
 .dock-action {
-  border-radius: 6px !important;
+  border-radius: 999px !important;
 }
 
 .dock-action.primary {
-  background: var(--shop-pine) !important;
-  color: #ffffff !important;
+  background: linear-gradient(135deg, #f3d48c, #d4a64c) !important;
+  color: var(--lux-ink) !important;
+  box-shadow: 0 8px 20px rgba(212, 166, 76, 0.32);
 }
 
 .dock-action.carol {
-  background: var(--shop-red) !important;
-  color: #ffffff !important;
+  background: linear-gradient(135deg, #a82430, #78151f) !important;
+  color: #fffaf0 !important;
+  box-shadow: 0 8px 20px rgba(120, 21, 31, 0.35);
 }
 
 .dock-light-row button {
-  background: var(--shop-paper) !important;
-  color: var(--shop-ink) !important;
-  border: 1px solid var(--shop-line) !important;
-  border-radius: 6px !important;
+  background: rgba(255, 247, 230, 0.08) !important;
+  color: var(--lux-cream) !important;
+  border: 1px solid rgba(224, 184, 101, 0.28) !important;
+  border-radius: 999px !important;
 }
 
 .dock-light-row button.active {
-  background: var(--shop-ink) !important;
-  color: #ffffff !important;
-  border-color: var(--shop-ink) !important;
+  background: linear-gradient(135deg, #f3d48c, #d4a64c) !important;
+  color: var(--lux-ink) !important;
+  border-color: #fff1cc !important;
 }
 
 .decorate-tray {
-  border-top-color: var(--shop-line);
+  border-top-color: rgba(224, 184, 101, 0.22);
 }
 
 .tray-label {
-  color: var(--shop-muted);
+  color: #f5dfb0;
 }
 
 .tray-chips button {
-  background: var(--shop-paper) !important;
-  border: 1px solid var(--shop-line) !important;
-  color: var(--shop-ink) !important;
+  background: rgba(255, 247, 230, 0.1) !important;
+  border: 1px solid rgba(224, 184, 101, 0.3) !important;
+  color: #fff !important;
 }
 
 .tray-chips button.active {
-  background: var(--shop-red) !important;
-  border-color: var(--shop-red) !important;
-  color: #ffffff !important;
+  background: #f0cb78 !important;
+  border-color: #fff !important;
+  color: var(--lux-ink) !important;
 }
 
 .tree-item-tabs button {
-  background: var(--shop-white) !important;
-  color: var(--shop-ink) !important;
-  border: 1px solid var(--shop-line) !important;
-  border-radius: 6px !important;
+  background: rgba(255, 247, 230, 0.08) !important;
+  color: var(--lux-cream) !important;
+  border: 1px solid rgba(224, 184, 101, 0.28) !important;
+  border-radius: 999px !important;
 }
 
 .tree-item-tabs button.active {
-  background: var(--shop-pine) !important;
-  color: #ffffff !important;
-  border-color: var(--shop-pine) !important;
+  background: var(--lux-cream) !important;
+  color: var(--lux-pine) !important;
+  border-color: var(--lux-gold) !important;
 }
 
 .dock-inspector-card {
-  background: var(--shop-white);
-  color: var(--shop-ink);
-  border: 1px solid var(--shop-line);
-  border-radius: 10px;
-  box-shadow: 0 6px 20px rgba(30, 25, 21, 0.06);
+  background: var(--lux-cream);
+  color: var(--lux-ink);
+  border: 1.5px solid var(--lux-gold);
+  border-radius: 20px;
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.4);
 }
 
 .inspector-badge {
-  background: var(--shop-linen);
-  color: var(--shop-red);
-  border-radius: 4px;
+  background: var(--lux-ruby);
+  color: #fffaf0;
+  border-radius: 999px;
 }
 
 .dock-pill-controls button {
-  border-radius: 6px !important;
+  border-radius: 999px !important;
 }
 
 .dock-tag-input {
-  border-radius: 6px;
+  border-radius: 999px;
 }
 
 .th a.dock-link,
 .th button.dock-link {
-  background: var(--shop-pine) !important;
-  color: #ffffff !important;
-  border-radius: 6px;
+  background: var(--lux-pine) !important;
+  color: #fffaf0 !important;
+  border-radius: 999px;
 }
 
 .bell-garland-bar {
-  background: var(--shop-white);
-  border: 1px solid var(--shop-line);
-  border-radius: 10px;
-  backdrop-filter: none;
-  color: var(--shop-ink);
+  background: rgba(28, 16, 18, 0.8);
+  border: 1px solid var(--lux-border);
+  border-radius: 999px;
+  backdrop-filter: blur(12px);
+  color: var(--lux-cream);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.36);
 }
 
 .bell-garland-label {
-  color: var(--shop-ink);
+  color: var(--lux-gold-soft);
 }
 
 .carol-btn {
-  background: var(--shop-red) !important;
-  color: #ffffff !important;
-  border-radius: 6px !important;
+  background: linear-gradient(135deg, #a82430, #78151f) !important;
+  color: #fffaf0 !important;
+  border-radius: 999px !important;
 }
 
 .th a.christmas-enter {
-  background: var(--shop-pine);
-  color: #ffffff;
-  border: 0;
-  border-radius: 6px;
-  box-shadow: none;
+  background: linear-gradient(135deg, #f3d48c, #d4a64c);
+  color: var(--lux-ink);
+  border: 1px solid #fff3d1;
+  border-radius: 999px;
+  box-shadow: 0 8px 22px rgba(212, 166, 76, 0.35);
 }
 
 .th a.christmas-enter b {
-  background: rgba(255, 255, 255, 0.2);
-  color: #ffffff;
+  background: var(--lux-ink);
+  color: var(--lux-gold-soft);
 }
 
-/* Crisp heritage buttons globally */
+/* Global luxury buttons */
 .th .btn,
 .th .btn.yellow {
-  border-radius: 6px;
-  box-shadow: none;
+  border-radius: 999px;
 }
 
 .th .btn.yellow {
-  background: var(--shop-red);
-  color: #ffffff;
+  background: linear-gradient(135deg, #f3d48c, #d4a64c);
+  color: var(--lux-ink);
+  box-shadow: 0 10px 26px rgba(176, 128, 42, 0.32);
 }
 
 .th .btn.frost {
-  background: var(--shop-white);
-  color: var(--shop-ink);
-  border: 1px solid var(--shop-line);
-  backdrop-filter: none;
+  background: rgba(255, 247, 230, 0.16);
+  color: #fffaf0;
+  border: 1px solid rgba(255, 247, 230, 0.45);
+  backdrop-filter: blur(8px);
 }
 
-/* Hero stickers clean print look */
+/* Hero Studio */
 .hero-sticker {
-  background: rgba(255, 255, 255, 0.94) !important;
-  color: var(--shop-ink) !important;
-  border: 1px solid var(--shop-line) !important;
-  border-radius: 6px !important;
-  backdrop-filter: none !important;
+  background: rgba(252, 246, 234, 0.94) !important;
+  color: var(--lux-ink) !important;
+  border: 1px solid rgba(224, 184, 101, 0.65) !important;
+  border-radius: 999px !important;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
 }
 
 .hero-sticker.active {
-  background: var(--shop-red) !important;
-  color: #ffffff !important;
-  border-color: var(--shop-red) !important;
+  background: var(--lux-ruby) !important;
+  color: #fffaf0 !important;
+  border-color: var(--lux-gold) !important;
 }
 
 .camera-snap-btn {
-  background: var(--shop-ink) !important;
-  border-radius: 6px !important;
-  box-shadow: none !important;
+  background: linear-gradient(135deg, #a82430, #78151f) !important;
+  color: #fffaf0 !important;
+  border: 1px solid rgba(243, 212, 140, 0.5) !important;
+  border-radius: 999px !important;
 }
 
-/* Gift Finder band: soft linen paper */
+/* Gift Finder band: rich warm parchment alternating with dark velvet */
 .gift-finder-band {
-  background: var(--shop-linen);
-  color: var(--shop-ink);
-  border-top: 1px solid var(--shop-line);
-  border-bottom: 1px solid var(--shop-line);
+  background:
+    radial-gradient(circle at 85% 20%, rgba(224, 184, 101, 0.22), transparent 48%),
+    linear-gradient(180deg, #fcf6ea 0%, #f2e6cf 100%);
+  color: var(--lux-ink);
+  border-top: 2px solid var(--lux-gold);
+  border-bottom: 2px solid var(--lux-gold);
 }
 
 .gf-kicker {
-  color: var(--shop-red);
+  color: var(--lux-ruby);
 }
 
 .gf-left h2,
@@ -3693,181 +3709,186 @@ body {
   font-family: 'Playfair Display', Georgia, serif;
   text-transform: none;
   font-weight: 700;
-  color: var(--shop-ink);
+  color: var(--lux-ink);
 }
 
 .gf-left p {
-  color: var(--shop-muted);
+  color: var(--lux-muted);
 }
 
 .gf-mood-btn {
-  background: var(--shop-white) !important;
-  color: var(--shop-ink) !important;
-  border: 1px solid var(--shop-line) !important;
-  border-radius: 6px !important;
+  background: #ffffff !important;
+  color: var(--lux-ink) !important;
+  border: 1px solid #d9c6a3 !important;
+  border-radius: 999px !important;
 }
 
 .gf-mood-btn.active {
-  background: var(--shop-pine) !important;
-  color: #ffffff !important;
-  border-color: var(--shop-pine) !important;
+  background: var(--lux-pine) !important;
+  color: #fffaf0 !important;
+  border-color: var(--lux-pine) !important;
 }
 
 .gf-spin-btn {
-  background: var(--shop-red) !important;
-  color: #ffffff !important;
-  border-radius: 6px !important;
-  box-shadow: none !important;
+  background: linear-gradient(135deg, #a82430, #78151f) !important;
+  color: #fffaf0 !important;
+  border-radius: 999px !important;
+  box-shadow: 0 12px 28px rgba(120, 21, 31, 0.34) !important;
 }
 
 .gf-card {
-  background: var(--shop-white);
-  color: var(--shop-ink);
-  border: 1px solid var(--shop-line);
-  border-radius: 10px;
-  box-shadow: 0 8px 24px rgba(30, 25, 21, 0.06);
+  background: #ffffff;
+  color: var(--lux-ink);
+  border: 1.5px solid #dec99e;
+  border-radius: 24px;
+  box-shadow: 0 22px 48px rgba(38, 24, 14, 0.14);
 }
 
 .gf-card-badge {
-  background: var(--shop-red);
-  border-radius: 4px;
+  background: var(--lux-ruby);
+  border-radius: 999px;
 }
 
 .th a.gf-wa-btn {
-  background: var(--shop-pine);
-  color: #ffffff;
-  border-radius: 6px;
+  background: var(--lux-pine);
+  color: #fffaf0;
+  border-radius: 999px;
 }
 
-/* Showcases: real boutique colour blocking (no harsh neon) */
-.show.is-festive-squish { --c: #8f2d34 !important; }
-.show.is-festive-gadgets { --c: #243b4a !important; }
-.show.is-festive-stockings { --c: #1f4033 !important; }
-.show.is-festive-lunch { --c: #efe3cb !important; }
-.show.is-festive-gifts { --c: #732026 !important; }
+/* Showcases: Storybook Jewel-Tone Blocks */
+.show.is-festive-squish { --c: #7f1722 !important; }
+.show.is-festive-gadgets { --c: #132944 !important; }
+.show.is-festive-stockings { --c: #153a2c !important; }
+.show.is-festive-lunch { --c: #d49b38 !important; }
+.show.is-festive-gifts { --c: #5b1b2d !important; }
 
 .toy-action-btn,
 .gold-btn {
-  background: var(--shop-white) !important;
-  color: var(--shop-ink) !important;
-  border-radius: 6px !important;
-  box-shadow: none !important;
+  background: linear-gradient(135deg, #f3d48c, #d4a64c) !important;
+  color: var(--lux-ink) !important;
+  border-radius: 999px !important;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.24) !important;
 }
 
 .go-link {
-  border-radius: 6px;
+  border-radius: 999px;
 }
 
 .interactive-stage {
-  background: #7c242b;
+  background: radial-gradient(circle at 50% 45%, #a12532, #5c0f18);
 }
 
 .pug-stage {
-  background: #e7d6b5;
+  background: linear-gradient(135deg, #dfb052, #c68928);
 }
 
 .showcase-tag {
-  border-radius: 4px;
+  border-radius: 999px;
 }
 
 .console-switches button,
 .tag-preset-row button,
 .gift-tag-studio input {
-  border-radius: 6px !important;
+  border-radius: 999px !important;
 }
 
-/* Advent section: clean crisp ivory grid */
+/* Advent section: warm snowy cream with velvet wrapped boxes */
 .advent-section {
-  background: var(--shop-white);
-  color: var(--shop-ink);
-  border-top: 1px solid var(--shop-line);
+  background:
+    radial-gradient(circle at 20% 0%, rgba(224, 184, 101, 0.16), transparent 45%),
+    var(--lux-cream);
+  color: var(--lux-ink);
+  border-top: 2px solid var(--lux-gold);
 }
 
 .advent-head p {
-  color: var(--shop-muted);
+  color: var(--lux-muted);
 }
 
 .advent-box {
-  border-radius: 10px !important;
-  border: 1px solid rgba(0, 0, 0, 0.08) !important;
-  box-shadow: 0 8px 20px rgba(30, 25, 21, 0.08);
+  border-radius: 22px !important;
+  border: 1.5px solid rgba(255, 240, 200, 0.45) !important;
+  box-shadow: 0 18px 38px rgba(34, 20, 12, 0.22);
 }
 
-/* Collections strip: clean cream paper */
+/* Collections strip: warm linen gallery */
 #collections {
-  background: var(--shop-paper);
-  color: var(--shop-ink);
-  border-top: 1px solid var(--shop-line);
+  background: var(--lux-parchment);
+  color: var(--lux-ink);
+  border-top: 1px solid #dccaa6;
 }
 
 .collection-card .media {
-  border-radius: 8px;
-  border: 1px solid var(--shop-line);
+  border-radius: 20px;
+  border: 2px solid rgba(201, 162, 82, 0.45);
+  box-shadow: 0 16px 34px rgba(38, 24, 14, 0.14);
 }
 
 .collection-shimmer {
-  background: var(--shop-white);
-  color: var(--shop-red);
-  border-radius: 4px;
-  border: 1px solid var(--shop-line);
+  background: rgba(28, 16, 18, 0.88);
+  color: var(--lux-gold-soft);
+  border-radius: 999px;
+  border: 1px solid var(--lux-gold);
 }
 
-/* Toy Express band: warm cedar plank floor */
+/* Toy Express band: warm mahogany & gleaming brass track */
 .toy-express-band {
-  background: #2f231b;
-  border-top: 2px solid var(--shop-brass);
+  background: linear-gradient(180deg, #2b1815 0%, #190e0d 100%);
+  border-top: 3px solid var(--lux-gold);
 }
 
-/* Footer: classic dark pine Heritage Print footer */
+/* Footer: Royal Evergreen & Velvet Wine Finale */
 .festive-footer {
-  background: var(--shop-pine);
-  color: #faf6ef;
+  background: linear-gradient(135deg, #133529 0%, #1e1615 52%, #5e1118 100%);
+  color: #fff9ee;
 }
 
 .festive-footer .gf-kicker {
-  color: #e6cb91;
+  color: var(--lux-gold-soft);
 }
 
 .santa-postcard {
-  background: var(--shop-white);
-  color: var(--shop-ink);
-  border: 1px solid var(--shop-line);
-  border-radius: 10px;
+  background: var(--lux-cream);
+  color: var(--lux-ink);
+  border: 2px solid var(--lux-gold);
+  border-radius: 24px;
   backdrop-filter: none;
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.35);
 }
 
 .santa-postcard > p {
-  color: var(--shop-muted);
+  color: var(--lux-muted);
 }
 
 .wish-chips button {
-  background: var(--shop-paper) !important;
-  color: var(--shop-ink) !important;
-  border: 1px solid var(--shop-line) !important;
-  border-radius: 6px !important;
+  background: #ffffff !important;
+  color: var(--lux-ink) !important;
+  border: 1px solid #d9c6a3 !important;
+  border-radius: 999px !important;
 }
 
 .wish-chips button.active {
-  background: var(--shop-pine) !important;
-  color: #ffffff !important;
+  background: var(--lux-ruby) !important;
+  color: #fffaf0 !important;
+  border-color: var(--lux-ruby) !important;
 }
 
 .wish-input-row input {
-  background: var(--shop-paper);
-  color: var(--shop-ink);
-  border: 1px solid var(--shop-line);
-  border-radius: 6px;
+  background: #ffffff;
+  color: var(--lux-ink);
+  border: 1px solid #d9c6a3;
+  border-radius: 999px;
 }
 
 .wish-input-row input::placeholder {
-  color: #827669;
+  color: #8b7b6b;
 }
 
 .wish-status {
-  color: var(--shop-pine);
+  color: var(--lux-pine);
 }
 
-/* Kill jittery hover jumps on ALL tree ornaments & buttons */
+/* Keep hover zero-jitter on ALL tree ornaments & buttons */
 .tree-star-topper:hover {
   transform: translate(-50%, -50%) scale(1.08);
 }
@@ -3877,7 +3898,7 @@ body {
 }
 
 .tree-led-dot {
-  animation-duration: 3.2s;
+  animation-duration: 3s;
 }
 
 .tree-bauble:hover {
@@ -3887,7 +3908,7 @@ body {
 
 .tree-bauble:hover .bauble-ball {
   filter: brightness(1.15);
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
 }
 
 .tree-bauble.ringing {
