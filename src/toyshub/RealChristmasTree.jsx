@@ -25,6 +25,7 @@ import {
   emitSparkles,
 } from './christmasData';
 import { LINKS, SHOP_URL } from './config';
+import ChristmasCountdown from './ChristmasCountdown';
 import {
   playBellNote,
   playGiftPop,
@@ -248,16 +249,18 @@ export default function RealChristmasTree({
       ==================================================== */}
       <div className="real-tree-col">
         <div
-          className={`real-tree-canvas${treeShaking ? ' is-shaking' : ''}${
+          className={`real-tree-canvas shop-window-arch${treeShaking ? ' is-shaking' : ''}${
             decorateBrush ? ' is-decorating' : ''
           }`}
           onClick={handleTreeBackgroundClick}
         >
+          <div className="fireplace-flicker" aria-hidden="true" />
           <img
             className="real-tree-photo"
             src="/images/real-christmas-tree.jpg"
             alt="Real Nordmann fir Christmas tree decorated with interactive ToysHub toys"
           />
+          <div className="window-mullion-frame" aria-hidden="true" />
 
           {/* Camera shutter flash over tree */}
           {cameraFlash && <div className="camera-flash-overlay" aria-hidden="true" />}
@@ -526,6 +529,7 @@ export default function RealChristmasTree({
           <p className="dock-sub">
             Tap any real toy, stocking, light, or gift right ON the tree—or play with it here.
           </p>
+          <ChristmasCountdown />
         </div>
 
         {/* Tree Lighting, Snow Shake, Carol & Decorate Controls */}

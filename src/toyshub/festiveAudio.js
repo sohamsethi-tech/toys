@@ -1,5 +1,5 @@
-// Procedural Web Audio festive synthesizer for ToysHub Christmas interactions.
-// Lazily initializes AudioContext on user gesture so browsers never block or warn.
+// Warm Music-Box Web Audio engine for ToysHub Christmas Toy Shop.
+// Soft sine + harmonic overtone bell tones with gentle shimmer decay.
 
 let ctx = null;
 let enabled = true;
@@ -19,27 +19,36 @@ function getContext() {
   return ctx;
 }
 
-function playTone(freq, { type = 'sine', start = 0, duration = 0.25, gain = 0.08, endFreq = null } = {}) {
+function playMusicBoxNote(freq, { start = 0, duration = 0.85, gain = 0.065 } = {}) {
   const audio = getContext();
   if (!audio) return;
   const now = audio.currentTime + start;
-  const osc = audio.createOscillator();
-  const vol = audio.createGain();
 
-  osc.type = type;
-  osc.frequency.setValueAtTime(freq, now);
-  if (endFreq !== null) {
-    osc.frequency.exponentialRampToValueAtTime(Math.max(40, endFreq), now + duration);
-  }
+  // Fundamental warm chime
+  const osc1 = audio.createOscillator();
+  const vol1 = audio.createGain();
+  osc1.type = 'sine';
+  osc1.frequency.setValueAtTime(freq, now);
+  vol1.gain.setValueAtTime(0.0001, now);
+  vol1.gain.linearRampToValueAtTime(gain, now + 0.012);
+  vol1.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+  osc1.connect(vol1);
+  vol1.connect(audio.destination);
+  osc1.start(now);
+  osc1.stop(now + duration + 0.03);
 
-  vol.gain.setValueAtTime(0.0001, now);
-  vol.gain.linearRampToValueAtTime(gain, now + 0.015);
-  vol.gain.exponentialRampToValueAtTime(0.0001, now + duration);
-
-  osc.connect(vol);
-  vol.connect(audio.destination);
-  osc.start(now);
-  osc.stop(now + duration + 0.02);
+  // Subtle music-box tine overtone (2x & tiny 3x sparkle)
+  const osc2 = audio.createOscillator();
+  const vol2 = audio.createGain();
+  osc2.type = 'sine';
+  osc2.frequency.setValueAtTime(freq * 2, now);
+  vol2.gain.setValueAtTime(0.0001, now);
+  vol2.gain.linearRampToValueAtTime(gain * 0.28, now + 0.008);
+  vol2.gain.exponentialRampToValueAtTime(0.0001, now + duration * 0.45);
+  osc2.connect(vol2);
+  vol2.connect(audio.destination);
+  osc2.start(now);
+  osc2.stop(now + duration * 0.5);
 }
 
 export function isSoundOn() {
@@ -49,62 +58,73 @@ export function isSoundOn() {
 export function setSoundOn(next) {
   enabled = Boolean(next);
   if (enabled) {
-    playTone(880, { type: 'triangle', duration: 0.16, gain: 0.06 });
+    playMusicBoxNote(783.99, { duration: 0.45, gain: 0.05 });
+    playMusicBoxNote(1046.5, { start: 0.07, duration: 0.6, gain: 0.045 });
   }
 }
 
 export function playBellNote(index = 0) {
   const freq = NOTES[((index % NOTES.length) + NOTES.length) % NOTES.length];
-  playTone(freq, { type: 'sine', duration: 0.48, gain: 0.09 });
-  playTone(freq * 2, { type: 'triangle', duration: 0.22, gain: 0.03 });
+  playMusicBoxNote(freq, { duration: 0.9, gain: 0.068 });
 }
 
 export function playJingleCarol() {
-  // Opening motif of Jingle Bells: E E E | E E E | E G C D E
   const melody = [
-    [2, 0.0, 0.16],
-    [2, 0.19, 0.16],
-    [2, 0.38, 0.32],
-    [2, 0.74, 0.16],
-    [2, 0.93, 0.16],
-    [2, 1.12, 0.32],
-    [2, 1.48, 0.16],
-    [4, 1.67, 0.16],
-    [0, 1.86, 0.2],
-    [1, 2.08, 0.15],
-    [2, 2.26, 0.55],
+    [2, 0.0, 0.34],
+    [2, 0.21, 0.34],
+    [2, 0.42, 0.55],
+    [2, 0.82, 0.34],
+    [2, 1.03, 0.34],
+    [2, 1.24, 0.55],
+    [2, 1.64, 0.34],
+    [4, 1.85, 0.34],
+    [0, 2.06, 0.38],
+    [1, 2.28, 0.34],
+    [2, 2.49, 0.95],
   ];
   melody.forEach(([noteIdx, offset, dur]) => {
-    const f = NOTES[noteIdx];
-    playTone(f, { type: 'sine', start: offset, duration: dur + 0.15, gain: 0.08 });
-    playTone(f * 2, { type: 'triangle', start: offset, duration: dur, gain: 0.025 });
+    playMusicBoxNote(NOTES[noteIdx], { start: offset, duration: dur + 0.35, gain: 0.06 });
   });
 }
 
 export function playGiftPop() {
   [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
-    playTone(freq, { type: 'triangle', start: i * 0.06, duration: 0.28, gain: 0.07 });
+    playMusicBoxNote(freq, { start: i * 0.075, duration: 0.72, gain: 0.058 });
   });
 }
 
 export function playSquish() {
-  playTone(260, { type: 'sine', duration: 0.18, gain: 0.09, endFreq: 490 });
-  playTone(480, { type: 'sine', start: 0.1, duration: 0.16, gain: 0.05, endFreq: 310 });
+  const audio = getContext();
+  if (!audio) return;
+  const now = audio.currentTime;
+  const osc = audio.createOscillator();
+  const vol = audio.createGain();
+  osc.type = 'sine';
+  osc.frequency.setValueAtTime(240, now);
+  osc.frequency.exponentialRampToValueAtTime(460, now + 0.12);
+  osc.frequency.exponentialRampToValueAtTime(300, now + 0.26);
+  vol.gain.setValueAtTime(0.0001, now);
+  vol.gain.linearRampToValueAtTime(0.065, now + 0.02);
+  vol.gain.exponentialRampToValueAtTime(0.0001, now + 0.28);
+  osc.connect(vol);
+  vol.connect(audio.destination);
+  osc.start(now);
+  osc.stop(now + 0.3);
 }
 
 export function playTrainWhistle() {
-  playTone(587.33, { type: 'triangle', start: 0, duration: 0.22, gain: 0.07 });
-  playTone(739.99, { type: 'triangle', start: 0, duration: 0.22, gain: 0.05 });
-  playTone(587.33, { type: 'triangle', start: 0.26, duration: 0.36, gain: 0.075 });
-  playTone(739.99, { type: 'triangle', start: 0.26, duration: 0.36, gain: 0.055 });
+  playMusicBoxNote(587.33, { duration: 0.42, gain: 0.05 });
+  playMusicBoxNote(739.99, { duration: 0.42, gain: 0.038 });
+  playMusicBoxNote(587.33, { start: 0.28, duration: 0.65, gain: 0.055 });
+  playMusicBoxNote(739.99, { start: 0.28, duration: 0.65, gain: 0.042 });
 }
 
 export function playSantaChime() {
   [659.25, 783.99, 987.77, 1318.5].forEach((freq, i) => {
-    playTone(freq, { type: 'sine', start: i * 0.05, duration: 0.32, gain: 0.055 });
+    playMusicBoxNote(freq, { start: i * 0.065, duration: 0.78, gain: 0.048 });
   });
 }
 
 export function playSwitchClick() {
-  playTone(720, { type: 'triangle', duration: 0.07, gain: 0.055, endFreq: 420 });
+  playMusicBoxNote(880, { duration: 0.22, gain: 0.038 });
 }

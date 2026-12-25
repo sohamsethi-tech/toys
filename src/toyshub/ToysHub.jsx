@@ -23,6 +23,7 @@ import {
   emitSparkles,
 } from './christmasData';
 import SnowMagicCanvas from './SnowMagicCanvas';
+import SnowDriftDivider from './SnowDriftDivider';
 import RealChristmasTree from './RealChristmasTree';
 import ChristmasHud from './ChristmasHud';
 import ImportedToysPage from './ImportedToys';
@@ -524,6 +525,7 @@ export default function ToysHub() {
       </header>
 
       {/* Santa's Interactive Gift Finder */}
+      <SnowDriftDivider fill="#fcf6ea" />
       <section className="gift-finder-band" id="gift-finder" aria-label="Santa's Gift Finder">
         <div className="gf-container">
           <div className="gf-left">
@@ -879,11 +881,12 @@ export default function ToysHub() {
           <div className={`media gift-unwrap-stage${giftShaking ? ' shaking' : ''}`}>
             <Photo src={giftsShowcase.img} focus={giftsShowcase.focus} alt="Plush puppy inside a gift box" />
 
-            {!giftUnwrapped && (
+            <div className={`mystery-wrap-curtain${giftUnwrapped ? ' is-unwrapped' : ''}`} aria-hidden={giftUnwrapped}>
               <button
                 type="button"
-                className="mystery-wrap-curtain"
+                className="mystery-wrap-hit"
                 onClick={handleUnwrapShowcaseGift}
+                tabIndex={giftUnwrapped ? -1 : 0}
                 aria-label="Tap to shake and unwrap the Christmas gift box"
               >
                 <span className="mystery-ribbon-v" aria-hidden="true" />
@@ -894,9 +897,9 @@ export default function ToysHub() {
                   <small>Holiday Surprise Box</small>
                 </span>
               </button>
-            )}
+            </div>
 
-            <div className="live-gift-tag">
+            <div className="live-gift-tag handwritten-card">
               <span>🎄 To: {giftName.trim() || 'Someone Special'}</span>
               <strong>{giftTag}</strong>
             </div>
@@ -954,6 +957,7 @@ export default function ToysHub() {
       {/* ===================================================
           SCENE 4: SANTA'S 6 MYSTERY ADVENT GIFT BOXES
       ==================================================== */}
+      <SnowDriftDivider fill="#fcf6ea" />
       <section className="advent-section" id="advent" aria-label="Santa's Mystery Gift Boxes">
         <div className="advent-head">
           <span className="gf-kicker">🎁 Tap Each Wrapped Box To Open</span>

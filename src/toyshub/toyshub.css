@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Playfair+Display:ital,wght@1,700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Caveat:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,700&display=swap');
 
 :root {
   --xmas-pine: #061b15;
@@ -3935,6 +3935,247 @@ body {
 
 .user-tree-ornament:hover {
   transform: translate(-50%, -50%) scale(1.12);
+}
+
+/* ==================================================
+   ALL 7 LUXURY CHRISTMAS UPGRADES
+   1) Arched shop window + warm fireplace flicker
+   2) Die-cut hanging ornament feel with brass bezel
+   3) Handwritten Caveat gift tags
+   4) Smooth ribbon-slide unwrap animation
+   5) Delicate SVG snow-drift dividers
+   6) Live Christmas countdown & Panipat brass stamp
+   7) Refined typography & calm spacing
+================================================== */
+.real-tree-canvas.shop-window-arch {
+  border-radius: 260px 260px 22px 22px;
+  border: 6px solid #593822;
+  box-shadow:
+    0 32px 72px rgba(0, 0, 0, 0.56),
+    0 0 0 2px #d4ab5a,
+    inset 0 0 42px rgba(24, 12, 8, 0.35);
+}
+
+.fireplace-flicker {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 62%, rgba(255, 194, 102, 0.22) 0%, rgba(255, 152, 66, 0.08) 38%, transparent 72%);
+  mix-blend-mode: screen;
+  animation: fireBreath 4.6s ease-in-out infinite alternate;
+}
+
+@keyframes fireBreath {
+  0% { opacity: 0.55; transform: scale(0.98); }
+  50% { opacity: 0.85; transform: scale(1.03); }
+  100% { opacity: 0.65; transform: scale(1); }
+}
+
+.window-mullion-frame {
+  position: absolute;
+  inset: 8px;
+  z-index: 4;
+  border-radius: 252px 252px 16px 16px;
+  border: 1.5px solid rgba(240, 203, 120, 0.48);
+  pointer-events: none;
+}
+
+/* Die-cut hanging ornament feel (softer, deeper, more realistic) */
+.tree-toy-ornament .orn-hook {
+  width: 1.5px;
+  height: 16px;
+  background: linear-gradient(180deg, rgba(243, 212, 140, 0.9), #8a6424);
+  margin-bottom: -3px;
+}
+
+.tree-toy-ornament .orn-medallion {
+  border: 2.5px solid #f0cb78;
+  box-shadow:
+    0 14px 26px rgba(0, 0, 0, 0.56),
+    0 0 0 2px rgba(92, 54, 24, 0.65),
+    inset 0 2px 6px rgba(255, 248, 226, 0.45);
+}
+
+.tree-toy-ornament .orn-caption {
+  padding: 3px 10px;
+  font-size: 0.7rem;
+  background: rgba(252, 246, 234, 0.96);
+  color: #241914;
+  border: 1px solid #d4ab5a;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.32);
+}
+
+/* Live Christmas Countdown + Panipat Brass Stamp */
+.xmas-stamp-bar {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.9rem;
+  margin-top: 0.9rem;
+  padding: 0.62rem 1rem;
+  border-radius: 14px;
+  background: rgba(252, 246, 234, 0.1);
+  border: 1px solid rgba(240, 203, 120, 0.46);
+  backdrop-filter: blur(8px);
+}
+
+.countdown-digits {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.countdown-digits span {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 1px;
+  padding: 0.22rem 0.42rem;
+  border-radius: 7px;
+  background: rgba(24, 14, 16, 0.75);
+  border: 1px solid rgba(240, 203, 120, 0.32);
+}
+
+.countdown-digits b {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.05rem;
+  color: #f5dfb0;
+}
+
+.countdown-digits small {
+  font-size: 0.68rem;
+  color: rgba(255, 243, 214, 0.72);
+}
+
+.countdown-digits i {
+  font-style: normal;
+  color: #e0b865;
+  font-weight: 700;
+}
+
+.stamp-copy strong,
+.xmas-stamp-bar > div strong {
+  display: block;
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  color: #fff6e0;
+}
+
+.stamp-copy small,
+.xmas-stamp-bar > div small {
+  display: block;
+  font-size: 0.7rem;
+  color: #e9cfa0;
+}
+
+.stamp-wax {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #8a1c26;
+  border: 2px solid #f0cb78;
+}
+
+/* Snow-Drift Section Dividers */
+.snow-drift-divider {
+  position: relative;
+  width: 100%;
+  height: 44px;
+  margin-top: -43px;
+  z-index: 6;
+  pointer-events: none;
+  line-height: 0;
+}
+
+.snow-drift-divider svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.snow-drift-divider.flip {
+  transform: scaleY(-1);
+}
+
+/* Smooth Ribbon-Slide Unwrap Transition for Showcase 05 */
+.mystery-wrap-curtain {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  transition: transform 0.65s cubic-bezier(0.7, 0, 0.2, 1), opacity 0.45s ease;
+  pointer-events: auto;
+}
+
+.mystery-wrap-curtain.is-unwrapped {
+  transform: translateY(-102%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.mystery-wrap-hit {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  background: linear-gradient(135deg, rgba(142, 22, 34, 0.96), rgba(92, 12, 22, 0.98)) !important;
+  display: grid !important;
+  place-items: center;
+  cursor: pointer;
+}
+
+/* Handwritten Gift Card Script */
+.live-gift-tag.handwritten-card {
+  background: #fffaf0;
+  border: 1.5px solid #d4ab5a;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.28);
+  padding: 0.7rem 1.2rem;
+}
+
+.live-gift-tag.handwritten-card strong {
+  font-family: 'Caveat', Georgia, serif;
+  font-size: 1.65rem;
+  line-height: 1.05;
+  color: #7f1722;
+}
+
+.skirt-gift-revealed span {
+  font-family: 'Caveat', Georgia, serif;
+  font-size: 0.95rem !important;
+  color: #7f1722 !important;
+}
+
+/* Refined Luxury Spacing on Studio Dock */
+.tree-studio-dock {
+  gap: 1.15rem;
+}
+
+.dock-header p.dock-sub {
+  max-width: 34rem;
+}
+
+@media (max-width: 640px) {
+  .real-tree-canvas.shop-window-arch {
+    border-radius: 170px 170px 16px 16px;
+    border-width: 4px;
+  }
+
+  .window-mullion-frame {
+    border-radius: 162px 162px 12px 12px;
+  }
+
+  .snow-drift-divider {
+    height: 28px;
+    margin-top: -27px;
+  }
+
+  .xmas-stamp-bar {
+    width: 100%;
+    justify-content: space-between;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
