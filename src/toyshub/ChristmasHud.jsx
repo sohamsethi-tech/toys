@@ -20,9 +20,9 @@ export default function ChristmasHud({
 
           <nav className="th-nav-links" aria-label="Primary">
             <a href="#welcome" onClick={() => playSwitchClick()}>Home</a>
-            <a href="#gift-finder" onClick={() => playSwitchClick()}>Gift Finder</a>
+            <a href="#playground" onClick={() => playSwitchClick()}>Playground</a>
+            <a href="#studio-3d" onClick={() => playSwitchClick()}>3D Studio</a>
             <a href="#showcases" onClick={() => playSwitchClick()}>Showcases</a>
-            <a href="#perks" onClick={() => playSwitchClick()}>Perks</a>
             <a href="#collections" onClick={() => playSwitchClick()}>Collections</a>
           </nav>
 

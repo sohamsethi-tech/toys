@@ -1,23 +1,32 @@
 import { useRef, useState } from 'react';
-import { Send, PartyPopper, Gift, Hand } from 'lucide-react';
-import { emitSparkles, GIFT_FINDER_MOODS } from './christmasData';
+import { Send, PartyPopper, Gift, Hand, Sparkles } from 'lucide-react';
+import { emitSparkles, WHATSAPP_URL } from './christmasData';
+import { SHOP_URL } from './config';
+import { resolveToyAiIntent } from './toyAiBrain';
 import { playBellNote, playGiftPop, playSquish, playSwitchClick } from './festiveAudio';
 
 const POKE_LINES = [
-  'Hey partner! Happy New Year 2027! 🎉',
-  'High five! Ready to explore some cool toys?',
-  'Ooh, that tickles! Scroll down for surprises!',
-  'Need a gift idea? Ask me right here! 🎁',
-  'ToysHub Panipat — free gift wrap on every box!',
+  'Bolo partner! Main ToysHub AI hoon — "how are you", "under 99" ya "3d" try karo!',
+  'Confetti, melody, scroll, ya age-based gift — jo bolega wahi karunga!',
+  'ToysHub Panipat — har box pe Free Gift Wrap! 🎁',
 ];
 
-export default function InteractiveToyBuddy() {
+const AI_QUICK_COMMANDS = [
+  { label: '🎵 Play Melody', cmd: 'play melody' },
+  { label: '🎉 Confetti', cmd: 'pop confetti' },
+  { label: '🧸 3D Viewer', cmd: 'show 3d viewer' },
+  { label: '💸 Under ₹99', cmd: 'show under 99 toys' },
+  { label: '⬇️ Showcases', cmd: 'go to showcases' },
+];
+
+export default function InteractiveToyBuddy({ onCommandAction }) {
   const cardRef = useRef(null);
   const [tilt, setTilt] = useState({ rx: 0, ry: 0, gx: 50, gy: 50 });
   const [bouncing, setBouncing] = useState(false);
   const [pokeCount, setPokeCount] = useState(0);
-  const [bubble, setBubble] = useState('Move your mouse or tap me — I react! 👋');
+  const [bubble, setBubble] = useState('Hey! Kuch bhi pucho — "how r u", "gift for 5 year old", ya "3d"! ✨');
   const [suggestedGift, setSuggestedGift] = useState(null);
+  const [waPrompt, setWaPrompt] = useState(null);
   const [userInput, setUserInput] = useState('');
 
   const handlePointerMove = (e) => {
@@ -27,8 +36,8 @@ export default function InteractiveToyBuddy() {
     const px = (e.clientX - r.left) / r.width;
     const py = (e.clientY - r.top) / r.height;
     setTilt({
-      rx: (0.5 - py) * 16,
-      ry: (px - 0.5) * 18,
+      rx: (0.5 - py) * 14,
+      ry: (px - 0.5) * 16,
       gx: px * 100,
       gy: py * 100,
     });
@@ -41,7 +50,7 @@ export default function InteractiveToyBuddy() {
   const triggerBounce = (e, customMsg = null, sound = 'squish') => {
     if (e?.currentTarget) {
       const r = e.currentTarget.getBoundingClientRect();
-      emitSparkles(r.left + r.width / 2, r.top + r.height * 0.42, 22);
+      emitSparkles(r.left + r.width / 2, r.top + r.height * 0.42, 20);
     }
     if (sound === 'squish') playSquish();
     if (sound === 'gift') playGiftPop();
@@ -53,72 +62,35 @@ export default function InteractiveToyBuddy() {
       setBubble(customMsg || POKE_LINES[next % POKE_LINES.length]);
       return next;
     });
-    window.setTimeout(() => setBouncing(false), 380);
+    window.setTimeout(() => setBouncing(false), 360);
   };
 
-  const handleWave = (e) => {
-    setSuggestedGift(null);
-    triggerBounce(e, 'Hello friend! Happy New Year 2027! 👋✨', 'bell');
-  };
+  const runAICommand = (rawText, e = null) => {
+    const result = resolveToyAiIntent(rawText);
+    setSuggestedGift(result.gift || null);
+    setWaPrompt(result.waPrompt || null);
 
-  const handleGiftIdea = (e) => {
-    const pick = GIFT_FINDER_MOODS[pokeCount % GIFT_FINDER_MOODS.length];
-    setSuggestedGift(pick);
-    triggerBounce(e, `How about ${pick.pick} (${pick.price})?`, 'gift');
-  };
-
-  const handleConfetti = (e) => {
-    setSuggestedGift(null);
-    if (e?.currentTarget) {
-      const r = e.currentTarget.getBoundingClientRect();
-      emitSparkles(r.left + r.width / 2, r.top, 42);
+    if (result.action) {
+      if (result.action === 'replay') {
+        triggerBounce(e, result.reply, result.sound || 'gift');
+        window.setTimeout(() => onCommandAction?.('replay'), 420);
+        return;
+      }
+      onCommandAction?.(result.action, result.arg || e);
     }
-    playGiftPop();
-    triggerBounce(null, 'Woohoo! 2027 party time! 🎉✨', 'bell');
+
+    triggerBounce(e, result.reply, result.sound || 'bell');
   };
 
   const handleChat = (e) => {
     e.preventDefault();
     const raw = userInput.trim();
-    if (!raw) {
-      handleGiftIdea(e);
-      return;
-    }
-    const lower = raw.toLowerCase();
     setUserInput('');
-
-    if (lower.includes('hi') || lower.includes('hello') || lower.includes('hey')) {
-      setSuggestedGift(null);
-      triggerBounce(e, `Hey there! Ready for a super playful 2027? 👋`, 'bell');
-      return;
-    }
-    if (lower.includes('price') || lower.includes('99') || lower.includes('budget')) {
-      const budget = GIFT_FINDER_MOODS.find((m) => m.id === 'budget');
-      setSuggestedGift(budget);
-      triggerBounce(e, `Check our ₹99 Store — super fun pocket toys! 💸`, 'gift');
-      return;
-    }
-    if (lower.includes('car') || lower.includes('drone') || lower.includes('gadget')) {
-      const gadget = GIFT_FINDER_MOODS.find((m) => m.id === 'gadgets');
-      setSuggestedGift(gadget);
-      triggerBounce(e, `Kids Gadgets are trending right now! 🎮`, 'gift');
-      return;
-    }
-    if (lower.includes('soft') || lower.includes('plush') || lower.includes('teddy') || lower.includes('squish')) {
-      const plush = GIFT_FINDER_MOODS.find((m) => m.id === 'plush');
-      setSuggestedGift(plush);
-      triggerBounce(e, `Our soft squishy plushies are cloud-soft! 🧸`, 'squish');
-      return;
-    }
-
-    const randomPick = GIFT_FINDER_MOODS[raw.length % GIFT_FINDER_MOODS.length];
-    setSuggestedGift(randomPick);
-    triggerBounce(e, `Nice, "${raw}"! You'll love ${randomPick.pick}! ✨`, 'gift');
+    runAICommand(raw, e);
   };
 
   return (
     <div className="toy-buddy-wrap">
-      {/* Live Interactive 3D-Tilt Real Toy Photo */}
       <div
         ref={cardRef}
         className={`ny-stage-photo-card buddy-card${bouncing ? ' is-bouncing' : ''}`}
@@ -129,11 +101,12 @@ export default function InteractiveToyBuddy() {
         onPointerLeave={handlePointerLeave}
         onClick={(e) => {
           setSuggestedGift(null);
+          setWaPrompt(null);
           triggerBounce(e);
         }}
         role="button"
         tabIndex={0}
-        aria-label="Interactive ToysHub mascot. Move pointer to tilt or click to interact."
+        aria-label="Interactive AI ToysHub mascot. Move pointer to tilt or tap to interact."
         onKeyDown={(e) => {
           if (e.key === 'Enter' || e.key === ' ') {
             e.preventDefault();
@@ -143,17 +116,20 @@ export default function InteractiveToyBuddy() {
       >
         <img
           src="/images/newyear-hero.jpg"
-          alt="Interactive ToysHub 2027 Toy Mascot"
+          alt="Interactive ToysHub 2027 AI Toy Mascot"
           draggable={false}
         />
         <div
           className="buddy-glare"
           style={{
-            background: `radial-gradient(circle at ${tilt.gx}% ${tilt.gy}%, rgba(255,255,255,0.34), transparent 55%)`,
+            background: `radial-gradient(circle at ${tilt.gx}% ${tilt.gy}%, rgba(255,255,255,0.3), transparent 55%)`,
           }}
           aria-hidden="true"
         />
         <div className="buddy-bubble" role="status" aria-live="polite">
+          <span className="buddy-ai-tag">
+            <Sparkles size={11} /> ToysHub AI Assistant
+          </span>
           <p>{bubble}</p>
           {suggestedGift && (
             <a
@@ -164,27 +140,49 @@ export default function InteractiveToyBuddy() {
                 playSwitchClick();
               }}
             >
-              View {suggestedGift.label} ↗
+              Open {suggestedGift.label} ({suggestedGift.price}) ↗
+            </a>
+          )}
+          {waPrompt && (
+            <a
+              href={`${WHATSAPP_URL}?text=${encodeURIComponent(`Hi ToysHub! Looking for: ${waPrompt}`)}`}
+              className="buddy-gift-link"
+              style={{ marginLeft: suggestedGift ? '10px' : '0' }}
+              onClick={(e) => e.stopPropagation()}
+            >
+              Ask on WhatsApp ↗
             </a>
           )}
         </div>
         <span className="ny-stage-photo-pill">
-          {pokeCount > 0 ? `Interactions: ${pokeCount}` : 'Tap me!'}
+          {pokeCount > 0 ? `Interactions: ${pokeCount}` : 'Tap or Chat!'}
         </span>
       </div>
 
-      {/* Live Quick Interaction Buttons + Talk Input */}
       <div className="buddy-controls">
         <div className="buddy-quick-row">
-          <button type="button" onClick={handleWave}>
-            <Hand size={14} /> Hi!
+          <button type="button" onClick={(e) => runAICommand('how are you', e)}>
+            <Hand size={14} /> How r u?
           </button>
-          <button type="button" onClick={handleGiftIdea}>
-            <Gift size={14} /> Gift Idea
+          <button type="button" onClick={(e) => runAICommand('under 99', e)}>
+            <Gift size={14} /> ₹99 Toys
           </button>
-          <button type="button" onClick={handleConfetti}>
+          <button type="button" onClick={(e) => runAICommand('confetti', e)}>
             <PartyPopper size={14} /> Confetti
           </button>
+        </div>
+
+        <div className="buddy-ai-chips">
+          {AI_QUICK_COMMANDS.map((item) => (
+            <button
+              key={item.cmd}
+              type="button"
+              onClick={(e) => runAICommand(item.cmd, e)}
+            >
+              {item.label}
+            </button>
+          ))}
+          <a href={SHOP_URL}>🛍️ Store ↗</a>
         </div>
 
         <form className="buddy-chat-form" onSubmit={handleChat}>
@@ -192,11 +190,11 @@ export default function InteractiveToyBuddy() {
             type="text"
             value={userInput}
             onChange={(e) => setUserInput(e.target.value)}
-            placeholder="Say hi, your name, or toy type…"
-            aria-label="Talk to the interactive toy"
-            maxLength={32}
+            placeholder="Try: 'how r u', 'gift for 5 year old', '3d'…"
+            aria-label="Chat with ToysHub AI assistant"
+            maxLength={52}
           />
-          <button type="submit" aria-label="Send message to toy">
+          <button type="submit" aria-label="Send message">
             <Send size={15} />
           </button>
         </form>

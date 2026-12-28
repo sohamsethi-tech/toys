@@ -11,6 +11,7 @@ export default function NewYearStage({
   onPlayCarol,
   onBurstCelebration,
   onReplayIntro,
+  onCommandAction,
 }) {
   return (
     <section className="ny-stage-hero" id="welcome">
@@ -65,7 +66,7 @@ export default function NewYearStage({
         </div>
 
         <div className="ny-stage-visual">
-          <InteractiveToyBuddy />
+          <InteractiveToyBuddy onCommandAction={onCommandAction} />
         </div>
       </div>
 
