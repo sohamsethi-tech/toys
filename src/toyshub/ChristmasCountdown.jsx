@@ -2,16 +2,15 @@ import { useEffect, useState } from 'react';
 
 function getTimeLeft() {
   const now = new Date();
-  const year = now.getMonth() === 11 && now.getDate() > 25 ? now.getFullYear() + 1 : now.getFullYear();
-  const target = new Date(year, 11, 25, 0, 0, 0);
+  const target = new Date(2027, 0, 1, 0, 0, 0);
   const diff = target.getTime() - now.getTime();
 
   if (diff <= 0) {
-    return { isChristmas: true, days: 0, hours: 0, mins: 0, secs: 0 };
+    return { isNewYear: true, days: 0, hours: 0, mins: 0, secs: 0 };
   }
 
   return {
-    isChristmas: false,
+    isNewYear: false,
     days: Math.floor(diff / (1000 * 60 * 60 * 24)),
     hours: Math.floor((diff / (1000 * 60 * 60)) % 24),
     mins: Math.floor((diff / (1000 * 60)) % 60),
@@ -27,12 +26,12 @@ export default function ChristmasCountdown() {
     return () => window.clearInterval(id);
   }, []);
 
-  if (left.isChristmas) {
+  if (left.isNewYear) {
     return (
       <div className="xmas-stamp-bar" aria-live="polite">
-        <span className="stamp-wax">🎄</span>
+        <span className="stamp-wax">🎉</span>
         <div>
-          <strong>It&apos;s Christmas Day!</strong>
+          <strong>Happy New Year 2027!</strong>
           <small>ToysHub Panipat · Free Gift Wrapping</small>
         </div>
       </div>
@@ -42,7 +41,7 @@ export default function ChristmasCountdown() {
   const pad = (n) => String(n).padStart(2, '0');
 
   return (
-    <div className="xmas-stamp-bar" aria-label="Christmas Countdown">
+    <div className="xmas-stamp-bar" aria-label="New Year 2027 Countdown">
       <div className="countdown-digits">
         <span>
           <b>{pad(left.days)}</b>
@@ -65,7 +64,7 @@ export default function ChristmasCountdown() {
         </span>
       </div>
       <div className="stamp-copy">
-        <strong>Until Christmas</strong>
+        <strong>Until New Year 2027</strong>
         <small>ToysHub Panipat · Free Gift Wrap</small>
       </div>
     </div>

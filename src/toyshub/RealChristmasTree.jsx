@@ -521,10 +521,10 @@ export default function RealChristmasTree({
       <aside className="tree-studio-dock" aria-label="Interactive Christmas Tree Controls">
         <div className="dock-header">
           <span className="christmas-kicker">
-            <i aria-hidden="true">✦</i> Everything Live On One Real Tree <i aria-hidden="true">✦</i>
+            <i aria-hidden="true">✦</i> ToysHub New Year 2027 Edition <i aria-hidden="true">✦</i>
           </span>
           <h1>
-            Merry <em>Christmas</em>
+            Happy New Year <em>2027</em>
           </h1>
           <p className="dock-sub">
             Tap any real toy, stocking, light, or gift right ON the tree—or play with it here.

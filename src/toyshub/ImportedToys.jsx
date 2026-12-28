@@ -1,14 +1,14 @@
 import { useState } from 'react';
 import { Volume2, VolumeX, Sparkles } from 'lucide-react';
 import { SHOP_URL } from './config';
-import { STOCKING_SPOTS, WHATSAPP_URL, emitSparkles } from './christmasData';
+import { IMPORTED_SPOTS, WHATSAPP_URL, emitSparkles } from './christmasData';
 import { playBellNote, playGiftPop } from './festiveAudio';
 
 export default function ImportedToysPage({ soundEnabled, onToggleSound }) {
   const [activeId, setActiveId] = useState(1);
-  const current = STOCKING_SPOTS.find((s) => s.id === activeId) || STOCKING_SPOTS[0];
+  const current = IMPORTED_SPOTS.find((s) => s.id === activeId) || IMPORTED_SPOTS[0];
 
-  const selectStocking = (spot, e) => {
+  const selectSpot = (spot, e) => {
     const r = e.currentTarget.getBoundingClientRect();
     emitSparkles(r.left + r.width / 2, r.top + r.height / 2, 18);
     playBellNote(spot.id + 1);
@@ -16,7 +16,7 @@ export default function ImportedToysPage({ soundEnabled, onToggleSound }) {
   };
 
   return (
-    <main className="th imported-page">
+    <main className="th ny-2027 imported-page">
       <div className="imported-topbar">
         <a className="imported-back" href="#showcases">
           ← Back to ToysHub
@@ -37,16 +37,16 @@ export default function ImportedToysPage({ soundEnabled, onToggleSound }) {
       <div className="imported-detail">
         <div className="imported-detail-photo">
           <img
-            src="/images/christmas-stockings.jpg"
-            alt="Christmas stockings hanging beside a decorated tree"
+            src="/images/imported.jpg"
+            alt="ToysHub imported toys and lifestyle collection"
           />
-          {STOCKING_SPOTS.map((spot) => (
+          {IMPORTED_SPOTS.map((spot) => (
             <button
               key={spot.id}
               type="button"
               className={`stocking-pin${activeId === spot.id ? ' active' : ''}`}
               style={{ left: spot.x, top: spot.y }}
-              onClick={(e) => selectStocking(spot, e)}
+              onClick={(e) => selectSpot(spot, e)}
               aria-label={`Inspect ${spot.title}`}
             >
               <span>{spot.id}</span>
@@ -56,22 +56,22 @@ export default function ImportedToysPage({ soundEnabled, onToggleSound }) {
 
         <div className="imported-detail-copy">
           <span className="imported-edition">
-            <Sparkles size={14} /> 03 · Interactive Christmas Stockings
+            <Sparkles size={14} /> 03 · New Year 2027 Imported Collection
           </span>
           <h1>Imported Items</h1>
-          <p>Tap any hanging stocking on the fireplace to peek inside ToysHub&apos;s global treasures.</p>
+          <p>Tap any pin to explore ToysHub&apos;s curated global picks for 2027.</p>
 
-          <div className="imported-stocking-tabs" role="tablist" aria-label="Christmas stockings">
-            {STOCKING_SPOTS.map((spot) => (
+          <div className="imported-stocking-tabs" role="tablist" aria-label="Imported picks">
+            {IMPORTED_SPOTS.map((spot) => (
               <button
                 key={spot.id}
                 type="button"
                 role="tab"
                 aria-selected={activeId === spot.id}
                 className={activeId === spot.id ? 'active' : ''}
-                onClick={(e) => selectStocking(spot, e)}
+                onClick={(e) => selectSpot(spot, e)}
               >
-                🧦 #{spot.id}
+                ✨ #{spot.id}
               </button>
             ))}
           </div>
